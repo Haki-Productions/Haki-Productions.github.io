@@ -1,6 +1,7 @@
 /* ============================================================
    HAKI PRODUCTIONS  /  site behaviour
-   No dependencies. Everything degrades gracefully.
+   Lenis smooth scroll + GSAP reactive bits
+   No hard dependencies: everything degrades gracefully.
    ============================================================ */
 
 (() => {
@@ -21,6 +22,47 @@
 
   const header = document.querySelector(".site-header");
   const progressBar = document.getElementById("progressBar");
+
+  const updateScrollState = () => {
+    if (header) {
+      header.classList.toggle("scrolled", window.scrollY > 10);
+    }
+
+    if (progressBar) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+      progressBar.style.transform = `scaleX(${progress})`;
+    }
+  };
+
+  updateScrollState();
+  window.addEventListener("scroll", updateScrollState, { passive: true });
+  window.addEventListener("resize", updateScrollState);
+  window.addEventListener("pageshow", updateScrollState);
+
+  /* ---------- Lenis smooth scroll (if not reduced motion) ---------- */
+
+  let lenis;
+
+  if (!reduceMotion) {
+    try {
+      lenis = new Lenis({
+        smoothWheel: window.innerWidth > 768,
+        duration: 0.8,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      });
+      // sync Lenis with GSAP so ScrollTrigger works with it
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+    } catch (e) {
+      // Lenis not available — fall back to native scroll
+    }
+  }
+
+  /* ---------- header + scroll progress ---------- */
 
   const updateScrollState = () => {
     if (header) {
@@ -270,11 +312,13 @@
     const name = themeToggle.querySelector(".theme-name");
     const states = [
       { key: "auto", glyph: "A", label: "AUTO", next: "light" },
-      { key: "light", glyph: "\u2600", label: "LIGHT", next: "dark" },
-      { key: "dark", glyph: "\u25CF", label: "DARK", next: "auto" },
+      { key: "light", glyph: "☀", label: "LIGHT", next: "dark" },
+      { key: "dark", glyph: "◐", label: "DARK", next: "auto" },
     ];
-    /* Always-rendering SVG glyphs: text symbols (\u2600, \u25D0) fall back to
-       emoji or tofu on some platforms, which is what made the toggle look broken. */
+    /* Always-rendering SVG glyphs: text symbols (☀, ◐) fall back to
+       emoji or tofu on some platforms, which is what made the toggle look broken.
+       The GLYPHS map below uses inline SVG for every state so the render is
+       identical across all platforms. */
     const GLYPHS = {
       auto: '<svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><circle cx="8" cy="8" r="5.4" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 2.6a5.4 5.4 0 0 1 0 10.8Z" fill="currentColor"/></svg>',
       light: '<svg viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.2 1.2M11.8 11.8 13 13M13 3l-1.2 1.2M4.2 11.8 3 13"/></svg>',
@@ -381,5 +425,59 @@
       setOpen(acc.getAttribute("data-acc") !== "open");
     });
   });
+
+  /* ---------- GSAP ScrollTrigger reveals ---------- */
+  if (!reduceMotion && typeof gsap !== "undefined" && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Reveal each .section as it enters the viewport
+    document.querySelectorAll(".section:not(.magazine-band)").forEach((section) => {
+      gsap.from(section, {
+        opacity: 0,
+        y: 40,
+        duration: 0.9,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: section,
+          start: "top 85%",
+          end: "bottom 15%",
+          toggleActions: "play reverse play reverse",
+          scroller: window,
+          // on update so Lenis stays in sync
+          onUpdate: () => { if (lenis) lenis.raf(window.performance.now()); },
+        },
+      });
+    });
+
+    // Magazine band gets a slightly different trigger
+    if (document.querySelector(".magazine-band")) {
+      gsap.from(".magazine-band", {
+        opacity: 0,
+        y: 40,
+        duration: 0.9,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".magazine-band",
+          start: "top 90%",
+          end: "bottom 10%",
+          toggleActions: "play reverse play reverse",
+          scroller: window,
+        },
+      });
+    }
+
+    // Staggered reveal on work-grid .work-card on mouseenter (desktop only)
+    if (window.innerWidth > 720) {
+      document.querySelectorAll(".work-grid .work-card").forEach((card) => {
+        gsap.from(card, {
+          opacity: 0,
+          y: 30,
+          scale: 0.95,
+          duration: 0.6,
+          ease: "power2.out",
+        });
+      });
+    }
+  }
 
 })();
