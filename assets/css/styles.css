@@ -5030,69 +5030,39 @@ section.dark p, .dark p, .magazine-band p {
   letter-spacing: -0.01em;
 }
 
-/* ---------- Task 1: hero motion layer (thunder / fire / magic) ---------- */
+/* ---------- hero motion layer (CSS-only, one-shot, compositor-safe) ---------- */
 .hero-motion {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
   z-index: 4;
   pointer-events: none;
   overflow: hidden;
 }
 
-.hero-motion .thunder,
-.hero-motion .fire,
-.hero-motion .magic {
-  position: absolute;
-  pointer-events: none;
-  border-radius: 50%;
-  mix-blend-mode: screen;
-}
-
-/* Thunder: white full-screen flash overlay. */
+/* Thunder: a single white strike on load, opacity only (no blur, no loop). */
 .hero-motion .thunder {
+  position: absolute;
   inset: 0;
   background: #ffffff;
   opacity: 0;
+  mix-blend-mode: screen;
+  animation: thunder-strike 1.1s ease-out 0.4s 1 both;
 }
 
-/* Fire flicker: orange/yellow element. */
-.hero-motion .fire {
-  width: clamp(260px, 34vw, 460px);
-  height: clamp(260px, 34vw, 460px);
-  top: clamp(280px, 30vh, 420px);
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(circle at center, #F5E411 0%, #FF4500 45%, transparent 70%);
-  opacity: 0.35;
-  filter: blur(40px);
-  will-change: transform, opacity;
+@keyframes thunder-strike {
+  0% { opacity: 0; }
+  6% { opacity: 0.85; }
+  10% { opacity: 0; }
+  16% { opacity: 0.4; }
+  22% { opacity: 0; }
+  100% { opacity: 0; }
 }
 
-/* Magic glow: purple/blue pulse behind hero. */
-.hero-motion .magic {
-  width: clamp(560px, 70vw, 900px);
-  height: clamp(560px, 70vw, 900px);
-  top: 10%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(circle at center, #590E5B 0%, #1E3A8A 40%, transparent 70%);
-  opacity: 0.25;
-  filter: blur(60px);
-  will-change: transform, opacity;
-}
-
-/* Reduced-motion guard: disable all hero motion when the user prefers it. */
+/* Reduced-motion guard: no strike at all when the user prefers it. */
 @media (prefers-reduced-motion: reduce) {
-  .hero-motion .thunder,
-  .hero-motion .fire,
-  .hero-motion .magic {
+  .hero-motion .thunder {
     animation: none !important;
-    transition: none !important;
     opacity: 0 !important;
-    transform: none !important;
-    filter: none !important;
   }
 }
 
