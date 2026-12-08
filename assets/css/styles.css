@@ -692,8 +692,24 @@ hr {
   .register > span:nth-child(4) { display: none; } /* drop asterisk + "open for projects" (hero meta already says it) */
   .theme-toggle .theme-name { display: none; } /* icon-only: still a 44x44 target */
 }
+@media (max-width: 600px) {
+  /* Wider mobile: hide the date so only brand + toggle remain.
+     The hero meta already repeats "Est. 2026". */
+  .register > span:nth-child(3) { display: none; }
+}
 @media (max-width: 380px) {
-  .register > span:nth-child(3) { display: none; } /* drop "est 2026" on very narrow screens */
+  /* Narrow mobile: only brand name remains.
+     The register now only has ROTTERDAM + theme toggle.
+     The toggle is icon-only (label hidden at 720px). */
+  .hero .hero-title { font-size: clamp(40px, 12.5vw, 58px); } /* nowrap hero lines must fit 320px */
+}
+@media (max-width: 380px) {
+  /* Narrow mobile: only brand name remains.
+     "Est 2026" is dropped; the hero meta already says "Est. 2026". */
+  .register > span:nth-child(3) { display: none; }
+  /* Also hide the 2nd remaining text item so the toggle sits tight.
+     The register now only has: ROTTERDAM + theme toggle. */
+  .register > span:nth-child(2) { display: none; }
   .hero .hero-title { font-size: clamp(40px, 12.5vw, 58px); } /* nowrap hero lines must fit 320px */
 }
 
