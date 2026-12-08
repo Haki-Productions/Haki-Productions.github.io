@@ -362,4 +362,23 @@
     });
   }
 
+  /* ---------- image accordions (transitions-dev 21-accordion pattern) ---------- */
+  document.querySelectorAll(".t-acc").forEach((acc) => {
+    const trigger = acc.querySelector(".t-acc-trigger");
+    if (!trigger) return;
+
+    const setOpen = (open) => {
+      if (open) {
+        acc.setAttribute("data-acc", "open");
+      } else {
+        acc.removeAttribute("data-acc");
+      }
+      trigger.setAttribute("aria-expanded", String(open));
+    };
+
+    trigger.addEventListener("click", () => {
+      setOpen(acc.getAttribute("data-acc") !== "open");
+    });
+  });
+
 })();

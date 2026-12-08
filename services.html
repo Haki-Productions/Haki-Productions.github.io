@@ -15,7 +15,7 @@
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2eee5">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d0d0c">
   <link rel="icon" href="assets/img/haki-mark-red.png?v=3" type="image/png">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261116u">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261117v">
   <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("haki-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <script data-goatcounter="https://hakiproductions.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script type="application/ld+json">
@@ -29,6 +29,26 @@
     "address": { "@type": "PostalAddress", "addressLocality": "Rotterdam", "addressCountry": "NL" },
     "areaServed": "Worldwide",
     "slogan": "Where conquerors are made"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://haki-productions.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Services",
+        "item": "https://haki-productions.github.io/services.html"
+      }
+    ]
   }
   </script></head>
 <body>
@@ -145,6 +165,7 @@
                 <li>5 social templates</li>
                 <li>2 revision rounds</li>
               </ul>
+              <a class="link-arrow" href="brand.html"><span>See the house style</span></a>
             </div>
             <div class="offer-price">
               <span class="from">Scope</span>
@@ -222,58 +243,57 @@
       </div>
     </section>
 
-    <section class="section dark">
+    <section class="section dark" id="fronts">
       <div class="wrap">
         <div class="section-head">
           <div>
-
             <h2 class="display">BUILT ACROSS <em>five</em> FRONTS.</h2>
           </div>
           <p>One crew, several disciplines. That means fewer handoffs, a consistent look and a faster route from idea to finished file.</p>
         </div>
 
-        <div class="cap-grid">
-          <div class="cap">
+        <div class="pent-fronts">
+          <svg class="pent-star" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <polygon points="50,4 95,37 78,92 22,92 5,37" />
+            <g class="pent-verts">
+              <circle cx="50" cy="4" r="0.9"><title>01</title></circle>
+              <circle cx="95" cy="37" r="0.9"><title>02</title></circle>
+              <circle cx="78" cy="92" r="0.9"><title>03</title></circle>
+              <circle cx="22" cy="92" r="0.9"><title>04</title></circle>
+              <circle cx="5" cy="37" r="0.9"><title>05</title></circle>
+            </g>
+          </svg>
+          <div class="pent-core" aria-hidden="true">
+            <span class="pent-core-num">05</span>
+            <span class="pent-core-label">FRONTS</span>
+            <span class="pent-core-sub">ONE CREW</span>
+          </div>
+
+          <article class="front front-1">
             <span class="num">01</span>
-            <h3>Content & Media</h3>
+            <h3>Content &amp; Media</h3>
             <p>Campaign films, vertical video, photography, editing and the content systems that keep them coming.</p>
-          </div>
-          <div class="cap">
-            <span class="num">02</span>
-            <h3>Fashion & Merch</h3>
-            <p>Apparel graphics, 3D garment development, production-ready art, lookbooks and drop campaigns.</p>
-          </div>
-          <div class="cap">
-            <span class="num">03</span>
-            <h3>Music</h3>
-            <p>Sound identity, cover art, artist content and release campaigns for people building a sound and a world around it.</p>
-          </div>
-          <div class="cap">
-            <span class="num">04</span>
-            <h3>Copy & Publishing</h3>
-            <p>Brand copy, editorial direction, print layout and publications that deserve to exist on paper.</p>
-          </div>
-          <div class="cap">
-            <span class="num">05</span>
-            <h3>Strategy</h3>
-            <p>Brand strategy, positioning and the framework that unifies all fronts.</p>
-          </div>
-        </div>
-          <div class="cap">
+          </article>
+          <article class="front front-2">
             <span class="num">02</span>
             <h3>Fashion &amp; Merch</h3>
             <p>Apparel graphics, 3D garment development, production-ready art, lookbooks and drop campaigns.</p>
-          </div>
-          <div class="cap">
+          </article>
+          <article class="front front-3">
             <span class="num">03</span>
             <h3>Music</h3>
             <p>Sound identity, cover art, artist content and release campaigns for people building a sound and a world around it.</p>
-          </div>
-          <div class="cap">
+          </article>
+          <article class="front front-4">
             <span class="num">04</span>
             <h3>Copy &amp; Publishing</h3>
             <p>Brand copy, editorial direction, print layout and publications that deserve to exist on paper.</p>
-          </div>
+          </article>
+          <article class="front front-5">
+            <span class="num">05</span>
+            <h3>Strategy</h3>
+            <p>Brand strategy, positioning and the framework that unifies all fronts.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -429,6 +449,11 @@
           <a href="work.html#dynamic">Dynamic Fight Gear</a>
           <a href="work.html#gatekeepers">Gatekeepers Mag</a>
           <a href="work.html#sltr">SLTR Radio</a>
+        </div>
+        <div class="footer-col">
+          <h3>Services</h3>
+          <a href="services.html">All services</a>
+          <a href="brand.html">House Style</a>
         </div>
         <div class="footer-col">
           <h3>Studio</h3>

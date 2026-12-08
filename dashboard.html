@@ -8,9 +8,29 @@
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2eee5">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d0d0c">
   <link rel="icon" href="assets/img/haki-mark-red.png?v=3" type="image/png">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261116u">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261117v">
   <link rel="stylesheet" href="assets/css/dashboard.css">
   <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("haki-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://haki-productions.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Dashboard",
+        "item": "https://haki-productions.github.io/dashboard.html"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <!-- Internal access gate. Deterrent only. Static site, no server-side auth.
@@ -18,7 +38,7 @@
   <div class="gate" id="gate" hidden>
     <form class="gate-card" id="gateForm">
       <p class="gate-rail">Haki Productions / Internal</p>
-      <h1 class="gate-title">Crew <em>only</em>.</h1>
+      <h2 class="gate-title">Crew <em>only</em>.</h2>
       <p class="gate-note">This is an internal operations tool. Enter the access code to continue.</p>
       <div class="gate-field">
         <label for="gateCode" class="sr-only">Access code</label>
@@ -371,6 +391,11 @@
             <a href="mailto:producedbyhaki@gmail.com" aria-label="Email"><svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg></a>
             <a href="https://cal.com/hakiproductions/intro" target="_blank" rel="noopener" aria-label="Book a call"><svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></a>
           </div>
+        </div>
+        <div class="footer-col">
+          <h3>Services</h3>
+          <a href="services.html">All services</a>
+          <a href="brand.html">House Style</a>
         </div>
         <div class="footer-col">
           <h3>Studio</h3>

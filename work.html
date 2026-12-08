@@ -15,7 +15,7 @@
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2eee5">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d0d0c">
   <link rel="icon" href="assets/img/haki-mark-red.png?v=3" type="image/png">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261116u">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261117v">
   <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("haki-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <script data-goatcounter="https://hakiproductions.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script type="application/ld+json">
@@ -29,6 +29,26 @@
     "address": { "@type": "PostalAddress", "addressLocality": "Rotterdam", "addressCountry": "NL" },
     "areaServed": "Worldwide",
     "slogan": "Where conquerors are made"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://haki-productions.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Work",
+        "item": "https://haki-productions.github.io/work.html"
+      }
+    ]
   }
   </script></head>
 <body>
@@ -105,22 +125,30 @@
               </div>
             </div>
 
-            <div class="case-media">
-              <figure class="m-7">
-                <img class="vt-soul-terror" src="assets/img/magazine/st24-01.webp" alt="Soul Terror 2024 campaign, three models in studio" loading="lazy" width="1265" height="1600">
-              </figure>
-              <figure class="m-5">
-                <img src="assets/img/magazine/st24-09.webp" alt="Soul Terror 2024 crew group shot" loading="lazy" width="1249" height="1600">
-              </figure>
-              <figure class="m-4">
-                <img src="assets/img/work/soul-terror-tunnel.jpg" alt="Model in Soul Terror S.T.W.O. long sleeve in a tunnel" loading="lazy" width="1077" height="1600">
-              </figure>
-              <figure class="m-4">
-                <img src="assets/img/work/soul-terror-crew.jpg" alt="Soul Terror crew seated outside Alpha Athletic" loading="lazy" width="1067" height="1600">
-              </figure>
-              <figure class="m-4">
-                <img src="assets/img/work/soul-terror-studio.jpg" alt="Soul Terror black hoodie back view, studio" loading="lazy" width="1067" height="1600">
-              </figure>
+            <div class="t-acc" data-acc>
+              <button class="t-acc-trigger" type="button" aria-expanded="false">
+                <span class="t-acc-label">Soul Terror gallery</span>
+                <span class="t-acc-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="t-acc-panel">
+                <div class="case-media">
+                  <figure class="m-7">
+                    <img class="vt-soul-terror" src="assets/img/magazine/st24-01.webp" alt="Soul Terror 2024 campaign, three models in studio" loading="lazy" width="1265" height="1600">
+                  </figure>
+                  <figure class="m-5">
+                    <img src="assets/img/magazine/st24-09.webp" alt="Soul Terror 2024 crew group shot" loading="lazy" width="1249" height="1600">
+                  </figure>
+                  <figure class="m-4">
+                    <img src="assets/img/magazine/st-street-04.webp" alt="Soul Terror S.T.W.O. long sleeve, night street shot" loading="lazy" width="1077" height="1600">
+                  </figure>
+                  <figure class="m-4">
+                    <img src="assets/img/magazine/st24-09.webp" alt="Soul Terror 2024 crew, studio group shot" loading="lazy" width="1067" height="1600">
+                  </figure>
+                  <figure class="m-4">
+                    <img src="assets/img/work/soul-terror-studio.jpg" alt="Soul Terror black hoodie back view, studio" loading="lazy" width="1067" height="1600">
+                  </figure>
+                </div>
+              </div>
             </div>
 
             <div class="case-copy">
@@ -209,7 +237,7 @@
                 <img src="assets/img/work/soul-terror-chaos.jpg" alt="Soul Terror Chaos long sleeve, back print" loading="lazy" width="1067" height="1600">
               </figure>
               <figure class="m-6">
-                <img src="assets/img/work/soul-terror-tote.jpg" alt="Soul Terror tote bag worn in the city" loading="lazy" width="1066" height="1600">
+                <img src="assets/img/magazine/st24-03.webp" alt="Soul Terror 2024 lookbook, red dress" loading="lazy" width="1066" height="1600">
               </figure>
             </div>
 
@@ -345,7 +373,7 @@
                 <img src="assets/img/work/soul-terror-chaos.jpg" alt="Soul Terror Chaos long sleeve, back print" loading="lazy" width="1067" height="1600">
               </figure>
               <figure class="m-6">
-                <img src="assets/img/work/soul-terror-tote.jpg" alt="Soul Terror tote bag worn in the city" loading="lazy" width="1066" height="1600">
+                <img src="assets/img/magazine/st24-03.webp" alt="Soul Terror 2024 lookbook, red dress" loading="lazy" width="1066" height="1600">
               </figure>
             </div>
             <div class="case-copy">
@@ -362,6 +390,7 @@
                 <p>Distributed as PDF to partners, printers and media.</p>
               </div>
             </div>
+            <a class="link-arrow" href="brand.html"><span>See the house style</span></a>
             <span class="case-status">Shipped · 2024–2026 · In-house</span>
           </article>
           
@@ -456,6 +485,11 @@
           <a href="work.html#dynamic">Dynamic Fight Gear</a>
           <a href="work.html#gatekeepers">Gatekeepers Mag</a>
           <a href="work.html#sltr">SLTR Radio</a>
+        </div>
+        <div class="footer-col">
+          <h3>Services</h3>
+          <a href="services.html">All services</a>
+          <a href="brand.html">House Style</a>
         </div>
         <div class="footer-col">
           <h3>Studio</h3>
