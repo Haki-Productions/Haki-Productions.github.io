@@ -271,8 +271,15 @@
     const states = [
       { key: "auto", glyph: "A", label: "AUTO", next: "light" },
       { key: "light", glyph: "\u2600", label: "LIGHT", next: "dark" },
-      { key: "dark", glyph: "\u25D0", label: "DARK", next: "auto" },
+      { key: "dark", glyph: "\u25CF", label: "DARK", next: "auto" },
     ];
+    /* Always-rendering SVG glyphs: text symbols (\u2600, \u25D0) fall back to
+       emoji or tofu on some platforms, which is what made the toggle look broken. */
+    const GLYPHS = {
+      auto: "A",
+      light: '<svg viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.2 1.2M11.8 11.8 13 13M13 3l-1.2 1.2M4.2 11.8 3 13"/></svg>',
+      dark: '<svg viewBox="0 0 16 16" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M13.4 9.7A5.8 5.8 0 0 1 6.3 2.6a5.8 5.8 0 1 0 7.1 7.1Z"/></svg>',
+    };
     const stored = (() => {
       try { return window.localStorage.getItem(STORE_KEY); } catch (e) { return null; }
     })();
@@ -281,13 +288,7 @@
     const render = () => {
       const s = states.find((x) => x.key === current);
       if (glyph) {
-        glyph.style.opacity = "0";
-        glyph.style.transform = "scale(0.85)";
-        window.setTimeout(() => {
-          glyph.textContent = s.glyph;
-          glyph.style.opacity = "1";
-          glyph.style.transform = "scale(1)";
-        }, 80);
+        glyph.innerHTML = GLYPHS[s.key];
       }
       if (name) name.textContent = s.label;
       themeToggle.setAttribute("aria-label", `Colour theme: ${s.label.toLowerCase()}. Click to change.`);

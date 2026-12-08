@@ -627,6 +627,7 @@ hr {
   height: var(--register-h);
   display: flex;
   align-items: center;
+  flex-wrap: nowrap;
   gap: 22px;
   padding: 0 var(--pad);
   background: var(--paper);
@@ -638,6 +639,7 @@ hr {
   color: var(--muted);
 }
 .register span { display: inline-flex; align-items: center; gap: 8px; }
+.register > span { white-space: nowrap; }
 /* Direct child only: the old descendant selector also matched the theme glyph
    nested in the toggle button, adding a second grid row that pushed its letter out. */
 .register > span:first-child::before {
@@ -680,9 +682,23 @@ hr {
   line-height: 1;
   transition: opacity 0.15s var(--ease-out), transform 0.15s var(--ease-out);
 }
+.theme-toggle .theme-glyph svg { display: block; }
 .theme-toggle .theme-name { min-width: 38px; text-align: left; }
 .theme-toggle:active { transform: translateY(1px); }
 .theme-toggle:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+
+/* Mobile: keep the register readable and the toggle inside the viewport.
+   The strip is brand detail, not content: fewer items, never wrapped. */
+@media (max-width: 720px) {
+  .register { gap: 12px; }
+  .register > .mark-asterisk,
+  .register > span:nth-child(4) { display: none; } /* drop asterisk + "open for projects" (hero meta already says it) */
+  .theme-toggle { padding: 0 10px; }
+}
+@media (max-width: 380px) {
+  .register > span:nth-child(3) { display: none; } /* drop "est 2026" on very narrow screens */
+  .hero .hero-title { font-size: clamp(40px, 12.5vw, 58px); } /* nowrap hero lines must fit 320px */
+}
 
 
 
@@ -5071,4 +5087,11 @@ section.dark p, .dark p, .magazine-band p {
 [hidden] {
   animation: none !important;
   transition: none !important;
+}
+
+/* ---------- very narrow screens (320-380px): fit, never clip ---------- */
+@media (max-width: 380px) {
+  .magazine-masthead { font-size: clamp(34px, 12vw, 48px); }
+  .mag-masthead { font-size: clamp(34px, 11vw, 48px); }
+  .friend .friend-top { flex-wrap: wrap; }
 }
