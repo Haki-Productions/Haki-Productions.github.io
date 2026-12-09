@@ -18,6 +18,12 @@
     el.textContent = String(new Date().getFullYear());
   });
 
+  /* ---------- contact form sent notice ---------- */
+  const sentNotice = document.getElementById("sentNotice");
+  if (sentNotice && new URLSearchParams(window.location.search).get("sent") === "1") {
+    sentNotice.hidden = false;
+  }
+
   /* ---------- header + scroll progress ---------- */
 
   const header = document.querySelector(".site-header");

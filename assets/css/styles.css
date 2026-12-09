@@ -831,6 +831,72 @@ html.theme-swapping *::after {
   text-stroke: 1.5px var(--ink);
 }
 
+/* ===== Outlined / Liquid-fill display utility =====
+   Apply .display--outline to any .display for the outlined look.
+   Apply .display--liquid for a liquid fill on hover (fine pointer, no reduced motion).
+   Both respect theme: stroke/fill uses --ink on light, --paper on dark. */
+.display--outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink);
+  text-stroke: 1.5px var(--ink);
+}
+.dark .display--outline,
+.dark-page .display--outline,
+.magazine-band .display--outline,
+.cta .display--outline,
+.site-footer .display--outline,
+.mag-hero .display--outline,
+.ticker .display--outline {
+  -webkit-text-stroke-color: var(--paper);
+  text-stroke-color: var(--paper);
+}
+
+@media (prefers-reduced-motion: no-preference) and (pointer: fine) {
+  .display--liquid {
+    position: relative;
+    color: var(--ink);
+    -webkit-background-clip: text;
+    background-clip: text;
+    background-image: linear-gradient(var(--action), var(--action));
+    background-size: 0% 100%;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .display--liquid::before {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--ink);
+    text-stroke: 1.5px var(--ink);
+    z-index: -1;
+  }
+  .dark .display--liquid,
+  .dark-page .display--liquid,
+  .magazine-band .display--liquid,
+  .cta .display--liquid,
+  .site-footer .display--liquid,
+  .mag-hero .display--liquid,
+  .ticker .display--liquid {
+    color: var(--text-light);
+    background-image: linear-gradient(var(--action), var(--action));
+  }
+  .dark .display--liquid::before,
+  .dark-page .display--liquid::before,
+  .magazine-band .display--liquid::before,
+  .cta .display--liquid::before,
+  .site-footer .display--liquid::before,
+  .mag-hero .display--liquid::before,
+  .ticker .display--liquid::before {
+    -webkit-text-stroke-color: var(--text-light);
+    text-stroke-color: var(--text-light);
+  }
+  .display--liquid:hover {
+    background-size: 100% 100%;
+  }
+}
+
 /* Red duotone on one hero image via blend mode */
 .hero-shot.main::after {
   content: "";
