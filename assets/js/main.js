@@ -443,4 +443,74 @@
      entrance is authored in CSS (hero-frame / hero-scale / hero-rise and
      the one-shot thunder), so no animation library is needed at all. */
 
+  /* ---------- custom cursor (punk/streetwear crosshair) ---------- */
+  if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
+    const dot = document.createElement("div");
+    dot.className = "cursor-dot";
+    dot.style.cssText = "position:fixed;top:0;left:0;width:4px;height:4px;border-radius:50%;background:var(--action);opacity:0.9;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.08s linear,opacity 0.2s ease-out,width 0.2s ease-out,height 0.2s ease-out;";
+    document.body.appendChild(dot);
+
+    const ring = document.createElement("div");
+    ring.className = "cursor-ring";
+    ring.style.cssText = "position:fixed;top:0;left:0;width:28px;height:28px;border-radius:50%;border:1px solid var(--action);opacity:0.45;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.08s linear,opacity 0.2s ease-out,width 0.2s ease-out,height 0.2s ease-out;";
+    document.body.appendChild(ring);
+
+    let mouseX = 0, mouseY = 0, dotX = 0, dotY = 0, ringX = 0, ringY = 0;
+    let rafId = null;
+
+    const animate = () => {
+      dotX += (mouseX - dotX) * 0.35;
+      dotY += (mouseY - dotY) * 0.35;
+      ringX += (mouseX - ringX) * 0.18;
+      ringY += (mouseY - ringY) * 0.18;
+      dot.style.transform = `translate(${dotX - 2}px, ${dotY - 2}px)`;
+      ring.style.transform = `translate(${ringX - 14}px, ${ringY - 14}px)`;
+      rafId = requestAnimationFrame(animate);
+    };
+
+    document.addEventListener("mousemove", (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      if (!rafId) animate();
+    });
+
+    const interactive = "a, button, .btn, .nav-cta, .theme-toggle, .link-row, .work-card, .mag-contents a, .filter-btn, .tool-card, .t-acc-trigger";
+    const hoverTargets = document.querySelectorAll(interactive);
+    hoverTargets.forEach((el) => {
+      el.addEventListener("mouseenter", () => {
+        ring.style.width = "44px";
+        ring.style.height = "44px";
+        ring.style.opacity = "0.7";
+        ring.style.borderColor = "var(--accent-ink)";
+        dot.style.transform = `translate(${dotX - 2.8}px, ${dotY - 2.8}px) scale(1.4)`;
+        dot.style.background = "var(--accent-ink)";
+      });
+      el.addEventListener("mouseleave", () => {
+        ring.style.width = "28px";
+        ring.style.height = "28px";
+        ring.style.opacity = "0.45";
+        ring.style.borderColor = "var(--action)";
+        dot.style.transform = `translate(${dotX - 2}px, ${dotY - 2}px) scale(1)`;
+        dot.style.background = "var(--action)";
+      });
+    });
+
+    document.addEventListener("mouseleave", () => {
+      dot.style.opacity = "0";
+      ring.style.opacity = "0";
+    });
+    document.addEventListener("mouseenter", () => {
+      dot.style.opacity = "0.9";
+      ring.style.opacity = "0.45";
+    });
+  }
+
+  /* ---------- hero title data-text for glitch effect ---------- */
+  document.querySelectorAll(".hero-title .line").forEach((line) => {
+    const text = line.textContent.trim();
+    if (text) {
+      line.setAttribute("data-text", text);
+    }
+  });
+
 })();
