@@ -62,25 +62,6 @@
     }
   }
 
-  /* ---------- header + scroll progress ---------- */
-
-  const updateScrollState = () => {
-    if (header) {
-      header.classList.toggle("scrolled", window.scrollY > 10);
-    }
-
-    if (progressBar) {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
-      progressBar.style.transform = `scaleX(${progress})`;
-    }
-  };
-
-  updateScrollState();
-  window.addEventListener("scroll", updateScrollState, { passive: true });
-  window.addEventListener("resize", updateScrollState);
-  window.addEventListener("pageshow", updateScrollState);
-
   /* ---------- mobile navigation ---------- */
 
   const navToggle = document.getElementById("navToggle");
@@ -351,12 +332,36 @@
       syncMark();
     };
 
+    /* A theme swap must land in one frame.
+       Cards animate their background over 0.4s while their text colour
+       changes instantly, so for those 400ms the text sits on a half-blended
+       ground and is unreadable. Suppress transitions for the swap only:
+       the class goes on before the value changes and comes off after the
+       browser has painted the new theme. */
+    const swap = (mutate) => {
+      root.classList.add("theme-swapping");
+      void root.offsetWidth;          // flush the class before the value flips
+      mutate();
+      void root.offsetWidth;          // flush the new value with transitions off
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        root.classList.remove("theme-swapping");
+      }));
+    };
+
+    /* Theme-aware mark: green on light grounds, red on dark grounds.
+       The magazine cover is black in both themes, so on that page the mark
+       follows the surface the header actually sits on (the cover), not the
+       page theme. */
+    let markFile = null;
     const syncMark = () => {
       let resolved = current;
       if (current === "auto") {
         resolved = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       }
-      const file = resolved === "dark" ? "haki-mark-red.png" : "haki-mark-green.png";
+      const onCover = document.body.classList.contains("dark-hero") && !(header && header.classList.contains("scrolled"));
+      const file = (resolved === "dark" || onCover) ? "haki-mark-red.png" : "haki-mark-green.png";
+      if (file === markFile) return;
+      markFile = file;
       document.querySelectorAll('img[src*="haki-mark"]').forEach((img) => {
         img.src = img.src.replace(/haki-mark-(red|green)\.png/, file);
       });
@@ -366,16 +371,20 @@
 
     render();
 
+    /* The header changes surface when it scrolls (page ground -> cover), so
+       the mark has to be re-checked on every scroll. */
+    window.addEventListener("scroll", () => { syncMark(); }, { passive: true });
+
     if (window.matchMedia) {
       const mq = window.matchMedia("(prefers-color-scheme: dark)");
-      if (mq.addEventListener) mq.addEventListener("change", () => { if (current === "auto") render(); });
+      if (mq.addEventListener) mq.addEventListener("change", () => { if (current === "auto") swap(() => render()); });
     }
 
     themeToggle.addEventListener("click", () => {
       const s = states.find((x) => x.key === current);
       current = s.next;
       try { window.localStorage.setItem(STORE_KEY, current); } catch (e) {}
-      render();
+      swap(() => render());
     });
   }
 
@@ -426,58 +435,12 @@
     });
   });
 
-  /* ---------- GSAP ScrollTrigger reveals ---------- */
-  if (!reduceMotion && typeof gsap !== "undefined" && window.ScrollTrigger) {
-    gsap.registerPlugin(ScrollTrigger);
-
-    // Reveal each .section as it enters the viewport
-    document.querySelectorAll(".section:not(.magazine-band)").forEach((section) => {
-      gsap.from(section, {
-        opacity: 0,
-        y: 40,
-        duration: 0.9,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: section,
-          start: "top 85%",
-          end: "bottom 15%",
-          toggleActions: "play reverse play reverse",
-          scroller: window,
-          // on update so Lenis stays in sync
-          onUpdate: () => { if (lenis) lenis.raf(window.performance.now()); },
-        },
-      });
-    });
-
-    // Magazine band gets a slightly different trigger
-    if (document.querySelector(".magazine-band")) {
-      gsap.from(".magazine-band", {
-        opacity: 0,
-        y: 40,
-        duration: 0.9,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".magazine-band",
-          start: "top 90%",
-          end: "bottom 10%",
-          toggleActions: "play reverse play reverse",
-          scroller: window,
-        },
-      });
-    }
-
-    // Staggered reveal on work-grid .work-card on mouseenter (desktop only)
-    if (window.innerWidth > 720) {
-      document.querySelectorAll(".work-grid .work-card").forEach((card) => {
-        gsap.from(card, {
-          opacity: 0,
-          y: 30,
-          scale: 0.95,
-          duration: 0.6,
-          ease: "power2.out",
-        });
-      });
-    }
-  }
+  /* ---------- scroll behaviour ----------
+     No scroll-triggered reveals. The brand allows one authored entrance per
+     page and nothing else; ScrollTrigger was fading every section in as it
+     crossed the viewport and fading it back out on the way up, so content
+     below the fold was invisible until you scrolled to it. The page
+     entrance is authored in CSS (hero-frame / hero-scale / hero-rise and
+     the one-shot thunder), so no animation library is needed at all. */
 
 })();

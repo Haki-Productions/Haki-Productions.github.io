@@ -15,7 +15,7 @@
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2eee5">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d0d0c">
   <link rel="icon" href="assets/img/haki-mark-red.png?v=3" type="image/png">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261208c">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261209b">
   <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("haki-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <script type="application/ld+json">
   {
@@ -67,12 +67,9 @@
   </script>
   <script data-goatcounter="https://hakiproductions.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
-  <!-- Lenis smooth scroll + GSAP reactive bits -->
+  <!-- Lenis smooth scroll. No animation library: the page entrance is
+       authored in CSS, and the brand forbids scroll-triggered fades. -->
   <script src="https://unpkg.com/lenis@0.1.21/dist/lenis.min.js"></script>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-17X4X0qmNameKR43E5hjNB1wZnlYqmIqQpF5t1fTqxFJcU4pQfDnY+nQj6MJq1x5d0wQ0jeEqZ8H6p1mV6w==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-A8mTsa3AaM1pD0W8G3Q66TKmB1n996P3tR/7eUQQuj8mnpBdAocjC+QbUXH3BPlb3Qb3CzO5UKlE9WAKmw3jQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Hero motion: one-shot CSS thunder strike (no JS, no library) -->
 </head>
@@ -624,6 +621,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=20261208c"></script>
+  <script src="assets/js/main.js?v=20261209b"></script>
 </body>
 </html>

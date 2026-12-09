@@ -205,7 +205,8 @@
   --green-deep: #1B5E20;   /* deep green: text accent on paper */
   --accent-ink: #1B5E20;   /* text accent on paper: deep green (7.15:1 AA) */
   --muted: #6d6961;
-  --muted-dark: #aaa59a;
+  --muted-dark: #aaa59a;   /* secondary text on ink. STATIC: the ground is ink in
+                              both themes, so this value must not flip. */
   --line: rgba(13, 13, 12, 0.16);
   --line-strong: rgba(13, 13, 12, 0.34);
   --line-dark: rgba(246, 246, 243, 0.18);
@@ -223,6 +224,19 @@
   --register-h: 44px;
   --safe-top: env(safe-area-inset-top, 0px);
   --radius: 2px;
+
+  /* ---------- static band tokens ----------
+     --ink and --paper FLIP with the theme (ink = text, paper = ground).
+     That makes them unsafe for full-bleed dark bands: in dark mode
+     `background: var(--ink)` produced a WHITE band with WHITE text
+     (invisible). A black band must stay black in both themes, so band
+     surfaces and band text use these static tokens instead. */
+  --ground-dark: #0F0F0F;   /* always the black band ground */
+  --text-light: #F4F4F4;    /* always the light text on a dark band */
+  --text-muted-dark: #aaa59a; /* always muted text on a dark band (7.85:1 on --ground-dark) */
+  --surface-band: #171715;  /* always the card ground inside a dark band (soft black) */
+  --alert-ink: #C20000;     /* alert text on the page ground: deep red on
+                               paper (5.8:1), bright red on ink (4.72:1) */
   /* Mobile design tokens (mobile-native baseline) */
   --space-tight: 8px;
   --space-base: 16px;
@@ -243,10 +257,15 @@
     --ink-2: oklch(0.19 0.005 95);
     --paper: oklch(0.965 0 0);
     --paper-2: oklch(0.93 0.006 95);
+    --ground-dark: oklch(0.142 0 0);
+    --text-light: oklch(0.965 0 0);
+    --text-muted-dark: oklch(0.73 0.008 92);
+    --surface-band: oklch(0.19 0.005 95);
+    --alert-ink: oklch(0.5 0.22 29);
     --red: oklch(0.628 0.258 29);
     --action: oklch(0.83 0.26 135);
     --on-action: oklch(0.142 0 0);
-    --red-deep: oklch(0.628 0.258 29);
+    --red-deep: oklch(0.52 0.14 145);   /* deep green: text accent on paper. STATIC. */
     --red-soft: oklch(0.628 0.258 29);
     --red-tint: oklch(0.628 0.258 29 / 0.10);
     --green: oklch(0.83 0.26 135);
@@ -269,14 +288,15 @@
       --paper: oklch(0.142 0 0);
       --paper-2: oklch(0.19 0.005 95);
       --muted: oklch(0.73 0.008 92);
-      --muted-dark: oklch(0.48 0.008 92);
+      --muted-dark: oklch(0.73 0.008 92);
       --line: oklch(0.965 0 0 / 0.18);
       --line-strong: oklch(0.965 0 0 / 0.34);
-      --line-dark: oklch(0.142 0 0 / 0.16);
-      --line-dark-strong: oklch(0.142 0 0 / 0.34);
+      --line-dark: oklch(0.965 0 0 / 0.18);
+      --line-dark-strong: oklch(0.965 0 0 / 0.34);
       --accent-ink: oklch(0.628 0.258 29);
+      --alert-ink: oklch(0.628 0.258 29);
     }
-    .dark, .dark-page, .dark-hero, .magazine-band, .cta, .site-footer, .mag-hero, .ticker {
+    .dark, .dark-page, .contact-aside, .magazine-band, .cta, .site-footer, .mag-hero, .ticker {
       --accent-ink: oklch(0.628 0.258 29);
     }
   }
@@ -294,14 +314,15 @@
     --paper: #0F0F0F;
     --paper-2: #171715;
     --muted: #aaa59a;
-    --muted-dark: #6d6961;
+    --muted-dark: #aaa59a;
     --line: rgba(244, 244, 244, 0.18);
     --line-strong: rgba(244, 244, 244, 0.34);
-    --line-dark: rgba(15, 15, 15, 0.16);
-    --line-dark-strong: rgba(15, 15, 15, 0.34);
+    --line-dark: rgba(244, 244, 244, 0.18);
+    --line-dark-strong: rgba(244, 244, 244, 0.34);
     --accent-ink: #FF0000;
+    --alert-ink: #FF0000;
   }
-  .dark, .dark-page, .dark-hero, .magazine-band, .cta, .site-footer, .mag-hero, .ticker {
+  .dark, .dark-page, .contact-aside, .magazine-band, .cta, .site-footer, .mag-hero, .ticker {
     --accent-ink: #FF0000;
   }
 }
@@ -316,15 +337,17 @@
   --line: rgba(15,15,15,0.16); --line-strong: rgba(15,15,15,0.34);
   --line-dark: rgba(244,244,244,0.18); --line-dark-strong: rgba(244,244,244,0.34);
   --accent-ink: #1B5E20;
+  --alert-ink: #C20000;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --action: #FF0000; --on-action: #0F0F0F;
   --ink: #F4F4F4; --ink-2: #ecece8; --paper: #0F0F0F; --paper-2: #171715;
-  --muted: #aaa59a; --muted-dark: #6d6961;
+  --muted: #aaa59a; --muted-dark: #aaa59a;
   --line: rgba(244,244,244,0.18); --line-strong: rgba(244,244,244,0.34);
-  --line-dark: rgba(15,15,15,0.16); --line-dark-strong: rgba(15,15,15,0.34);
+  --line-dark: rgba(244,244,244,0.18); --line-dark-strong: rgba(244,244,244,0.34);
   --accent-ink: #FF0000;
+  --alert-ink: #FF0000;
 }
 @supports (color: oklch(0.5 0.2 20)) {
   :root[data-theme="light"] {
@@ -334,18 +357,20 @@
     --line: oklch(0.142 0 0 / 0.16); --line-strong: oklch(0.142 0 0 / 0.34);
     --line-dark: oklch(0.965 0 0 / 0.18); --line-dark-strong: oklch(0.965 0 0 / 0.34);
     --accent-ink: oklch(0.52 0.14 145);
+    --alert-ink: oklch(0.5 0.22 29);
   }
   :root[data-theme="dark"] {
     --action: oklch(0.628 0.258 29); --on-action: oklch(0.142 0 0);
     --ink: oklch(0.965 0 0); --ink-2: oklch(0.93 0.006 95); --paper: oklch(0.142 0 0); --paper-2: oklch(0.19 0.005 95);
-    --muted: oklch(0.73 0.008 92); --muted-dark: oklch(0.48 0.008 92);
+    --muted: oklch(0.73 0.008 92); --muted-dark: oklch(0.73 0.008 92);
     --line: oklch(0.965 0 0 / 0.18); --line-strong: oklch(0.965 0 0 / 0.34);
-    --line-dark: oklch(0.142 0 0 / 0.16); --line-dark-strong: oklch(0.142 0 0 / 0.34);
+    --line-dark: oklch(0.965 0 0 / 0.18); --line-dark-strong: oklch(0.965 0 0 / 0.34);
     --accent-ink: oklch(0.628 0.258 29);
+    --alert-ink: oklch(0.628 0.258 29);
   }
   :root[data-theme="dark"] .dark,
   :root[data-theme="dark"] .dark-page,
-  :root[data-theme="dark"] .dark-hero,
+  :root[data-theme="dark"] .contact-aside,
   :root[data-theme="dark"] .magazine-band,
   :root[data-theme="dark"] .cta,
   :root[data-theme="dark"] .site-footer,
@@ -356,7 +381,7 @@
 }
 :root[data-theme="dark"] .dark,
 :root[data-theme="dark"] .dark-page,
-:root[data-theme="dark"] .dark-hero,
+:root[data-theme="dark"] .contact-aside,
 :root[data-theme="dark"] .magazine-band,
 :root[data-theme="dark"] .cta,
 :root[data-theme="dark"] .site-footer,
@@ -367,9 +392,13 @@
 
 /* Text accent flips with ground: bright red on dark, black on the action band.
    Deep green default (on paper) is set in :root above. */
+/* The band classes carry the accent. body.dark-hero is a page flag, not a
+   band: the dark ground on that page is the .mag-hero section inside it,
+   so putting the band accent on <body> would repaint the register strip
+   and every light section with the dark-ground accent. */
 .dark,
 .dark-page,
-.dark-hero,
+.contact-aside,
 .magazine-band,
 .cta,
 .site-footer,
@@ -399,11 +428,15 @@
 }
 
 
-/* ---------- Eye-test fix: keep "dark" sections dark in dark mode ---------- */
+/* ---------- Dark bands stay dark in both themes ----------
+   A band is a fixed black ground with fixed light text. --paper is the PAGE
+   ground and flips with the theme, so it can never be the band text colour:
+   in dark mode it resolved to near-black and every heading vanished.
+   Bands use the static tokens instead. */
 @media (prefers-color-scheme: dark) {
   .dark, .dark-page, .magazine-band, .cta, .site-footer, .mag-hero {
-    background: #0a0a0a;
-    color: var(--paper);
+    background: var(--ground-dark);
+    color: var(--text-light);
   }
 }
 :root[data-theme="dark"] .dark,
@@ -412,19 +445,8 @@
 :root[data-theme="dark"] .cta,
 :root[data-theme="dark"] .site-footer,
 :root[data-theme="dark"] .mag-hero {
-  background: #0a0a0a;
-  color: var(--paper);
-}
-@supports (color: oklch(0.5 0.2 20)) {
-  @media (prefers-color-scheme: dark) {
-    .dark, .dark-page, .magazine-band, .cta, .site-footer, .mag-hero { background: oklch(0.14 0 0); }
-  }
-  :root[data-theme="dark"] .dark,
-  :root[data-theme="dark"] .dark-page,
-  :root[data-theme="dark"] .magazine-band,
-  :root[data-theme="dark"] .cta,
-  :root[data-theme="dark"] .site-footer,
-  :root[data-theme="dark"] .mag-hero { background: oklch(0.14 0 0); }
+  background: var(--ground-dark);
+  color: var(--text-light);
 }
 
 /* FIX 2: red button text must be near-black in both themes for AA contrast */
@@ -643,6 +665,7 @@ hr {
 .register > span { white-space: nowrap; }
 /* Direct child only: the old descendant selector also matched the theme glyph
    nested in the toggle button, adding a second grid row that pushed its letter out. */
+.register .mark-asterisk { color: var(--accent-ink); }
 .register > span:first-child::before {
   content: "";
   width: 6px;
@@ -654,14 +677,16 @@ hr {
 
 /* ---------- theme toggle in register strip ---------- */
 .theme-toggle {
+  position: relative;
   margin-left: auto;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-width: 44px;
-  min-height: 44px;
-  padding: 0 2px;
-  border: 0;
+  min-height: 30px;
+  padding: 0 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
   background: transparent;
   color: var(--muted);
   font-family: var(--font-mono);
@@ -669,7 +694,18 @@ hr {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: color 0.18s var(--ease-out);
+  transition: color 0.18s var(--ease-out), border-color 0.18s var(--ease-out);
+}
+/* 44px touch target around a 30px chip: the strip is only 44px tall, so a
+   44px chip would fill it and read as a block, not a control. */
+.theme-toggle::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
 }
 .theme-toggle .theme-glyph {
   display: inline-grid;
@@ -682,6 +718,16 @@ hr {
 .theme-toggle .theme-name { min-width: 0; }
 .theme-toggle:active { transform: translateY(1px); }
 .theme-toggle:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+
+/* A theme swap has to land in one frame. Cards animate their background over
+   0.4s while the text colour flips instantly, so during the swap the text
+   sits on a half-blended ground and cannot be read. main.js adds this class
+   for the swap only and removes it after the new theme has painted. */
+html.theme-swapping *,
+html.theme-swapping *::before,
+html.theme-swapping *::after {
+  transition: none !important;
+}
 
 /* Mobile: keep the register readable and the toggle inside the viewport.
    The strip is brand detail, not content: fewer items, never wrapped,
@@ -810,7 +856,10 @@ hr {
   font-family: var(--font-display);
   font-weight: 400;
   font-size: clamp(44px, 7.6vw, 118px);
-  line-height: 0.86;
+  /* 0.91, not 0.86: the serif italic drops 0.205em below the baseline and
+     the display face has a 0.70em cap, so tighter leading made every
+     italic descender crash into the line below it. */
+  line-height: 0.91;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   text-wrap: balance;
@@ -885,7 +934,7 @@ hr {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: clamp(30px, 4.4vw, 64px);
-  line-height: 1.02;
+  line-height: 1.12;
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
@@ -911,8 +960,8 @@ hr {
 }
 
 .dark {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--ground-dark);
+  color: var(--text-light);
   border-color: var(--line-dark);
 }
 
@@ -1025,7 +1074,7 @@ hr {
   transition:
     color 0.35s var(--ease-out),
     border-color 0.35s var(--ease-out),
-    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform 0.35s var(--ease-out);
 }
 
 .btn::before {
@@ -1068,8 +1117,14 @@ hr {
 }
 
 .dark .btn-ghost,
-.dark-page .btn-ghost {
-  --btn-fg: var(--paper);
+.dark-page .btn-ghost,
+.dark-hero .btn-ghost,
+.magazine-band .btn-ghost,
+.cta .btn-ghost,
+.site-footer .btn-ghost,
+.mag-hero .btn-ghost,
+.ticker .btn-ghost {
+  --btn-fg: var(--text-light);
   --btn-fill: var(--action);
   --btn-fill-fg: var(--on-action);
   border-color: var(--line-dark-strong);
@@ -1300,12 +1355,12 @@ body.nav-open .nav-toggle span:last-child {
 
 /* dark hero pages: header flips until scrolled */
 .dark-hero .site-header:not(.scrolled) {
-  color: var(--paper);
+  color: var(--text-light);
 }
 
 .dark-hero .site-header:not(.scrolled) .nav-cta {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--text-light);
+  color: var(--ground-dark);
 }
 
 .dark-hero .site-header.scrolled {
@@ -1561,10 +1616,10 @@ body.nav-open .site-header {
 
 .ticker {
   overflow: hidden;
-  background: var(--ink);
-  color: var(--paper);
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
+  background: var(--ground-dark);
+  color: var(--text-light);
+  border-top: 1px solid var(--ground-dark);
+  border-bottom: 1px solid var(--ground-dark);
 }
 
 .ticker-track {
@@ -2017,9 +2072,9 @@ body.nav-open .site-header {
 .magazine-band {
   position: relative;
   overflow: hidden;
-  background: var(--ink);
-  color: var(--paper);
-  border-top: 1px solid var(--ink);
+  background: var(--ground-dark);
+  color: var(--text-light);
+  border-top: 1px solid var(--ground-dark);
 }
 
 .magazine-inner {
@@ -2052,7 +2107,10 @@ body.nav-open .site-header {
   margin: 24px 0 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(66px, 15.4vw, 236px);
+  /* "GATEKEEPERS" is 6.951em wide and the MAG badge adds 0.405em. At 12vw
+     the lockup fits the content column at every width; at 15.4vw it ran
+     off the right edge and the badge dropped to a line of its own. */
+  font-size: clamp(30px, 12vw, 200px);
   line-height: 0.78;
   letter-spacing: 0.01em;
   text-transform: uppercase;
@@ -2246,11 +2304,20 @@ body.nav-open .site-header {
   text-wrap: pretty;
 }
 
-.toolbox-band .btn-dark {
-  --btn-bg: var(--ink);
-  --btn-fg: var(--paper);
-  --btn-fill: var(--paper);
-  --btn-fill-fg: var(--ink);
+.toolbox-band .btn-dark,
+.mag-partner .btn-dark {
+  --btn-bg: var(--ground-dark);
+  --btn-fg: var(--text-light);
+  --btn-fill: var(--text-light);
+  --btn-fill-fg: var(--ground-dark);
+}
+
+/* A ghost button on the action fill keeps the same pairing: black text and
+   a black hairline, so it separates from the fill instead of dissolving. */
+.toolbox-band .btn-ghost,
+.mag-partner .btn-ghost {
+  --btn-fg: var(--on-action);
+  border-color: var(--on-action);
 }
 
 /* ---------- friends ---------- */
@@ -2323,9 +2390,9 @@ body.nav-open .site-header {
 /* ---------- cta ---------- */
 
 .cta {
-  background: var(--ink);
-  color: var(--paper);
-  border-top: 1px solid var(--ink);
+  background: var(--ground-dark);
+  color: var(--text-light);
+  border-top: 1px solid var(--ground-dark);
 }
 
 .cta-inner {
@@ -2366,7 +2433,10 @@ body.nav-open .site-header {
 }
 
 .page-hero .display {
-  font-size: clamp(56px, 10.4vw, 158px);
+  /* The 12svh cap keeps the whole headline on the first screen: the brand
+     wants the rail at the top and the headline anchored low, and a headline
+     taller than the viewport pushed its last word under the fold. */
+  font-size: clamp(56px, min(10.4vw, 12svh), 158px);
   max-width: 15ch;
 }
 
@@ -2832,7 +2902,7 @@ body.nav-open .site-header {
 }
 
 .cap {
-  background: var(--ink);
+  background: var(--surface-band);
   padding: 24px 22px 30px;
   max-width: 100%;
   min-width: 0;
@@ -3012,7 +3082,7 @@ body.nav-open .site-header {
 }
 
 .value {
-  background: var(--ink);
+  background: var(--surface-band);
   padding: 26px 22px 34px;
 }
 
@@ -3053,8 +3123,9 @@ body.nav-open .site-header {
 }
 
 .eco-col.core {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--ground-dark);
+  color: var(--text-light);
+  --accent-ink: #FF0000;   /* accent text follows the ground it sits on */
 }
 
 .eco-col h3 {
@@ -3465,8 +3536,8 @@ body.nav-open .site-header {
 
 .contact-aside {
   padding: clamp(24px, 3vw, 36px);
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--ground-dark);
+  color: var(--text-light);
 }
 
 .contact-aside h3 {
@@ -3561,8 +3632,8 @@ body.nav-open .site-header {
 .mag-hero {
   position: relative;
   overflow: hidden;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--ground-dark);
+  color: var(--text-light);
   padding: calc(var(--header-h) + clamp(30px, 4.6vw, 64px)) 0 0;
   border-bottom: 1px solid var(--line-dark);
 }
@@ -3597,7 +3668,7 @@ body.nav-open .site-header {
   margin: 24px 0 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(58px, 14.4vw, 222px);
+  font-size: clamp(30px, 12vw, 190px);
   line-height: 0.78;
   letter-spacing: 0.01em;
   text-transform: uppercase;
@@ -3691,7 +3762,7 @@ body.nav-open .site-header {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: clamp(28px, 3.6vw, 48px);
-  line-height: 1.02;
+  line-height: 1.12;
 }
 
 .mag-spread {
@@ -4028,7 +4099,7 @@ body.nav-open .site-header {
 
 .link-row.featured .link-sub,
 .link-row.featured .link-num {
-  color: var(--ink);
+  color: var(--on-action);
 }
 
 .links-share {
@@ -4093,8 +4164,8 @@ body.nav-open .site-header {
 /* ---------- footer ---------- */
 
 .site-footer {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--ground-dark);
+  color: var(--text-light);
   border-top: 1px solid var(--line-dark);
   padding-bottom: max(40px, env(safe-area-inset-bottom, 0px));
 }
@@ -4139,7 +4210,7 @@ body.nav-open .site-header {
   margin: 0;
   font-size: 13px;
   line-height: 1.4;
-  color: var(--paper);
+  color: var(--text-light);
 }
 
 /* ---------- footer social icons ---------- */
@@ -4165,7 +4236,7 @@ body.nav-open .site-header {
   width: 44px;
   height: 44px;
   border: 1px solid var(--line-dark);
-  color: var(--paper);
+  color: var(--text-light);
   background: transparent;
   transition: background 0.18s var(--ease-out), color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), transform 0.18s var(--ease-out);
 }
@@ -4357,13 +4428,12 @@ body.nav-open .site-header {
   .work-card a:hover { transform: translateY(-4px); }
   .work-card a:hover .work-media img { transform: scale(1.04); }
   .btn:hover { transform: translateY(-1px); }
-  .btn.btn-red:hover { animation: pulse-ring 1.4s var(--ease-out) infinite; }
   .main-nav > a:hover::after,
   .main-nav > a[aria-current="page"]::after {
     transform: scaleX(1);
   }
   .work-card a:hover .work-num { color: var(--accent-ink); transition: color 0.3s var(--ease-out); }
-  .theme-toggle:hover { color: var(--action); }
+  .theme-toggle:hover { background: var(--action); color: var(--on-action); border-color: var(--action); }
   .btn:hover { color: var(--btn-fill-fg); border-color: var(--btn-fill); transform: translateY(-2px); }
   .btn:hover::before { clip-path: circle(150% at var(--mx, 50%) var(--my, 50%)); }
   .link-arrow:hover { gap: 14px; color: var(--accent-ink); }
@@ -4378,8 +4448,8 @@ body.nav-open .site-header {
   .work-card:hover .work-arrow { background: var(--action); border-color: var(--accent-ink); color: var(--on-action); transform: rotate(45deg); }
   .magazine-shot:hover img { filter: grayscale(0); transform: scale(1.03); }
   .friend:hover { background: var(--ink); color: var(--paper); }
-  .friend:hover p { color: var(--muted-dark); }
-  .friend:hover .friend-link { border-top-color: var(--line-dark-strong); }
+  .friend:hover p { color: color-mix(in srgb, currentColor 72%, transparent); }
+  .friend:hover .friend-link { border-top-color: color-mix(in srgb, currentColor 34%, transparent); }
   .friend:hover .friend-link span:last-child { transform: translate(3px, -3px); }
   .filter-btn:hover { border-color: var(--ink); }
   .case-media figure:hover img { filter: grayscale(0); transform: scale(1.025); }
@@ -4388,12 +4458,14 @@ body.nav-open .site-header {
   .t-acc-trigger:hover { border-color: var(--ink); }
   .tool-card:hover { border-color: var(--ink); }
   .tool-link:hover { color: var(--accent-ink); }
-  .contact-aside a:hover { color: var(--accent-ink); }
+  .contact-aside a:hover { color: var(--text-light); }
   .mag-figure:hover img { filter: grayscale(0); transform: scale(1.02); }
   .mag-contents a:hover { background: var(--ink); color: var(--paper); }
+  .mag-contents a:hover .n { color: var(--paper); }
+  .mag-contents a:hover span:last-child { color: color-mix(in srgb, var(--paper) 78%, transparent); }
   .link-row:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-  .link-row:hover .link-num { color: var(--accent-ink); }
-  .link-row:hover .link-sub { color: var(--muted-dark); }
+  .link-row:hover .link-num { color: var(--paper); }
+  .link-row:hover .link-sub { color: color-mix(in srgb, var(--paper) 78%, transparent); }
   .link-row:hover .arrow { transform: translate(2px, -2px); }
   .link-row.featured:hover { background: var(--ink); color: var(--paper); }
   .links-foot a:hover { color: var(--accent-ink); }
@@ -4503,9 +4575,10 @@ body.nav-open .site-header {
 @media (max-width: 900px) {
   :root { --header-h: 64px; }
 
-  /* Solid chrome on mobile: scrolled content must never bleed through the header */
-  .site-header { background: var(--paper); border-bottom-color: var(--line); }
-  .dark-hero .site-header:not(.scrolled) { background: var(--paper); }
+  /* Solid chrome on mobile: scrolled content must never bleed through the header.
+     The bar is the page ground, so its text is the page text colour. */
+  .site-header { background: var(--paper); border-bottom-color: var(--line); color: var(--ink); }
+  .dark-hero .site-header:not(.scrolled) { background: var(--ground-dark); border-bottom-color: var(--line-dark); color: var(--text-light); }
 
   .hero-grid { grid-template-columns: 1fr; align-items: start; }
   .hero-media { min-height: 74vw; margin-top: 34px; }
@@ -4620,7 +4693,7 @@ body.nav-open .site-header {
 
   .nav-toggle { display: block; }
   .site-header { color: var(--ink); }
-  .dark-hero .site-header:not(.scrolled) { color: var(--paper); }
+  .dark-hero .site-header:not(.scrolled) { color: var(--text-light); }
 
   .hero-title { font-size: clamp(46px, 14.4vw, 86px); }
   .hero-title .line { white-space: normal; }
@@ -4654,8 +4727,10 @@ body.nav-open .site-header {
 
   .magazine-body { grid-template-columns: 1fr; }
   .magazine-collage { max-width: 480px; }
-  .magazine-masthead { font-size: clamp(48px, 16vw, 84px); }
-  .mag-masthead { font-size: clamp(48px, 13.8vw, 84px); }
+  /* Mobile stacks the MAG badge under the word, so only "GATEKEEPERS"
+     has to fit: 12.5vw clears the 18px gutter down to 320px. */
+  .magazine-masthead { font-size: clamp(30px, 12.5vw, 84px); }
+  .mag-masthead { font-size: clamp(30px, 12.5vw, 84px); }
 
   .magazine-masthead .mag,
   .mag-masthead .mag {
@@ -4923,7 +4998,7 @@ body.nav-open .site-header {
   font-size: 12px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--paper);
+  color: var(--text-light);
 }
 .pent-core-sub {
   font-family: var(--font-mono);
@@ -4937,7 +5012,7 @@ body.nav-open .site-header {
   position: relative;
   z-index: 3;
   padding: 20px 22px;
-  background: var(--ink);
+  background: var(--surface-band);
   border: 1px solid var(--line-dark);
   align-self: center;
 }
@@ -4945,7 +5020,7 @@ body.nav-open .site-header {
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.16em;
-  color: var(--action);
+  color: var(--text-light);
 }
 .front h3 {
   margin: 14px 0 8px;
@@ -4954,11 +5029,11 @@ body.nav-open .site-header {
   font-size: clamp(20px, 1.9vw, 28px);
   line-height: 0.95;
   text-transform: uppercase;
-  color: var(--paper);
+  color: var(--text-light);
 }
 .front p {
   margin: 0;
-  color: var(--muted-dark);
+  color: var(--text-muted-dark);
   font-size: 13px;
   line-height: 1.5;
 }
@@ -5005,22 +5080,29 @@ body.nav-open .site-header {
 
 
 /* ============ Dark-band readability ============
-   The .dark class sets color to var(--paper), which is the dark value in
-   dark mode. That made every heading inside a dark band invisible (dark on
-   dark). Pin light foregrounds for dark bands in BOTH themes, and lift muted
-   body text to a passing contrast. Scoped to the band classes so light
-   surfaces are untouched. */
+   A band is a fixed black ground, so its headings take the static light
+   token and its body copy takes the static muted token. The action bands
+   are the exception: their ground is the action fill, and the only passing
+   pairing there is black text on that fill. */
 .dark h1, .dark h2, .dark h3, .dark h4, .dark .display,
 section.dark h1, section.dark h2, section.dark h3, section.dark h4, section.dark .display,
 .magazine-band h1, .magazine-band h2, .magazine-band h3, .magazine-band .display,
 .dark-page h1, .dark-page h2, .dark-page h3, .dark-page .display,
-.mag-hero h1, .mag-hero h2, .mag-hero h3,
-.dark-hero h1, .dark-hero h2, .dark-hero h3 {
-  color: #F4F4F4;
+.mag-hero h1, .mag-hero h2, .mag-hero h3 {
+  color: var(--text-light);
 }
-/* The MAG badge uses --action / --on-action so it stays theme-aware. */
 section.dark p, .dark p, .magazine-band p {
-  color: #C9C5BC;
+  color: var(--text-muted-dark);
+}
+
+/* Action bands: the fill is the action colour, the text stays black in
+   both themes. This has to come after the band rules or the band copy
+   wins and paints paper text on the fill. */
+.toolbox-band h1, .toolbox-band h2, .toolbox-band h3, .toolbox-band h4, .toolbox-band .display,
+.toolbox-band p, .toolbox-band span, .toolbox-band em, .toolbox-band li,
+.mag-partner h1, .mag-partner h2, .mag-partner h3, .mag-partner h4, .mag-partner .display,
+.mag-partner p, .mag-partner span, .mag-partner em, .mag-partner li {
+  color: var(--on-action);
 }
 
 /* Process steps: tighten the number / title / body rhythm on dark bands */
@@ -5107,7 +5189,7 @@ section.dark p, .dark p, .magazine-band p {
 
 /* ---------- very narrow screens (320-380px): fit, never clip ---------- */
 @media (max-width: 380px) {
-  .magazine-masthead { font-size: clamp(34px, 12vw, 48px); }
-  .mag-masthead { font-size: clamp(34px, 11vw, 48px); }
+  .magazine-masthead { font-size: clamp(28px, 12vw, 48px); }
+  .mag-masthead { font-size: clamp(28px, 12vw, 48px); }
   .friend .friend-top { flex-wrap: wrap; }
 }

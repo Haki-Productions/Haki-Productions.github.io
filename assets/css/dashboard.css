@@ -169,7 +169,7 @@
   color: var(--muted);
 }
 
-.kpi.is-alert .kpi-value { color: var(--red-soft); }
+.kpi.is-alert .kpi-value { color: var(--alert-ink, var(--red-soft)); }
 
 /* ---------- funnel ---------- */
 
@@ -263,7 +263,7 @@
   white-space: nowrap;
 }
 
-.ladder-rate.under { color: var(--red-soft); }
+.ladder-rate.under { color: var(--alert-ink, var(--red-soft)); }
 .ladder-rate small {
   display: block;
   text-align: right;
@@ -274,8 +274,8 @@
 .math-strip {
   margin-top: 18px;
   padding: 16px 18px;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--ground-dark);
+  color: var(--text-light);
 }
 
 .math-strip strong {
@@ -289,7 +289,7 @@
 .math-strip p {
   margin: 8px 0 0;
   font-size: 14.5px;
-  color: var(--muted-dark);
+  color: var(--text-muted-dark);
 }
 
 /* ---------- data table ---------- */
@@ -353,16 +353,16 @@ table.data tbody tr:hover { background: var(--paper-2); }
   white-space: nowrap;
 }
 
-.stage-pill[data-stage="Qualified"] { border-color: var(--action); color: var(--red-deep); }
+.stage-pill[data-stage="Qualified"] { border-color: var(--action); color: var(--accent-ink, var(--red-deep)); }
 .stage-pill[data-stage="Proposal sent"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.stage-pill[data-stage="Closed (won)"] { /* action chip */ background: var(--action); border-color: var(--action); color: var(--ink); }
+.stage-pill[data-stage="Closed (won)"] { /* action chip */ background: var(--action); border-color: var(--action); color: var(--on-action); }
 
 .flag {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--red-soft);
+  color: var(--alert-ink, var(--red-soft));
 }
 
 .row-actions {
@@ -385,7 +385,7 @@ table.data tbody tr:hover { background: var(--paper-2); }
   text-underline-offset: 3px;
 }
 
-.link-btn:hover { color: var(--red-deep); }
+.link-btn:hover { color: var(--accent-ink, var(--red-deep)); }
 
 /* ---------- inline editor ---------- */
 
@@ -573,7 +573,7 @@ table.data tbody tr:hover { background: var(--paper-2); }
 .objection-body .never {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--red-deep);
+  color: var(--accent-ink, var(--red-deep));
 }
 
 /* ---------- status / utility ---------- */
@@ -588,7 +588,7 @@ table.data tbody tr:hover { background: var(--paper-2); }
 }
 
 .dash-status[data-tone="ok"] { color: var(--ink); }
-.dash-status[data-tone="error"] { color: var(--red-soft); }
+.dash-status[data-tone="error"] { color: var(--alert-ink, var(--red-soft)); }
 
 .sr-only {
   position: absolute;
@@ -761,7 +761,7 @@ table.data tbody tr:hover { background: var(--paper-2); }
   transition: border-color 0.18s var(--ease-out), color 0.18s var(--ease-out);
 }
 
-.kanban-add:hover { border-color: var(--action); color: var(--red-deep); }
+.kanban-add:hover { border-color: var(--action); color: var(--accent-ink, var(--red-deep)); }
 
 .kcard {
   padding: 14px;
@@ -850,8 +850,8 @@ table.data tbody tr:hover { background: var(--paper-2); }
   display: grid;
   place-items: center;
   padding: 24px;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--ground-dark);
+  color: var(--text-light);
 }
 
 .gate[hidden] { display: none; }
