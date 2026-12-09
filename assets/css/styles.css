@@ -660,7 +660,6 @@ hr {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
-  transition: transform 0.35s var(--ease-out);
 }
 .register span { display: inline-flex; align-items: center; gap: 8px; }
 .register > span { white-space: nowrap; }
@@ -1264,7 +1263,7 @@ html.theme-swapping *::after {
     background-color 0.35s var(--ease-out),
     border-color 0.35s var(--ease-out),
     backdrop-filter 0.35s var(--ease-out),
-    transform 0.35s var(--ease-out);
+    opacity 0.3s var(--ease-out);
 }
 
 .site-header.scrolled {
@@ -1274,17 +1273,16 @@ html.theme-swapping *::after {
 }
 
 /* Top chrome hides while reading down, returns on scroll up (JS toggles
-   body.chrome-hidden). Both bars are fixed, so without this they cover the
-   top of every page forever. Nav-open always shows them again. */
-body.chrome-hidden .register {
-  transform: translateY(calc(-1 * (var(--register-h) + var(--safe-top))));
-}
+   body.chrome-hidden). The register strip is a child of the header, so a
+   transform on the header would re-anchor the register's fixed position and
+   make it jump mid-transition; fading the header hides both in one piece. */
 body.chrome-hidden .site-header {
-  transform: translateY(calc(-1 * (var(--register-h) + var(--safe-top) + var(--header-h))));
+  opacity: 0;
+  pointer-events: none;
 }
-body.nav-open .register,
 body.nav-open .site-header {
-  transform: none;
+  opacity: 1;
+  pointer-events: auto;
 }
 @media (prefers-reduced-motion: reduce) {
   .register,
@@ -1375,25 +1373,6 @@ body.nav-open .site-header {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   transition: background 0.3s var(--ease-out), color 0.3s var(--ease-out);
-}
-
-.nav-cta::after {
-  content: "";
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 4px;
-  height: 1px;
-  background: var(--action);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.35s var(--ease-out);
-  opacity: 0.6;
-}
-
-.nav-cta:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
 }
 
 .nav-cta::before {
@@ -4432,11 +4411,6 @@ body.nav-open .site-header {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .js .hero-title .line:nth-child(1) { animation: hero-rise 0.9s var(--ease-out) 0s both; }
-  .js .hero-title .line:nth-child(2) { animation: hero-rise 0.9s var(--ease-out) 0.08s both; }
-  .js .hero-title .line:nth-child(3) { animation: hero-rise 0.9s var(--ease-out) 0.16s both; }
-  .js .hero-title .line:nth-child(4) { animation: hero-rise 0.9s var(--ease-out) 0.24s both; }
-
   .js .hero-lede,
   .js .hero-meta,
   .js .page-hero-side {
@@ -4479,11 +4453,12 @@ body.nav-open .site-header {
   .service-item[open] summary { background: var(--paper-2); }
   .btn { transition: transform 0.2s var(--ease-out), background-color 0.2s var(--ease-out), color 0.2s var(--ease-out); }
 
-  /* nav links: slide-in underline (base setup only; hover state gated to fine pointer) */
-  .main-nav > a {
+  /* nav links: slide-in underline (base setup only; hover state gated to fine pointer).
+     The CTA is a pill with its own fill, so it is excluded from the underline. */
+  .main-nav > a:not(.nav-cta) {
     position: relative;
   }
-  .main-nav > a::after {
+  .main-nav > a:not(.nav-cta)::after {
     content: "";
     position: absolute;
     left: 0;
@@ -4521,7 +4496,7 @@ body.nav-open .site-header {
   .work-card a:hover { transform: translateY(-4px); }
   .work-card a:hover .work-media img { transform: scale(1.04); }
   .btn:hover { transform: translateY(-1px); }
-  .main-nav > a:hover::after,
+  .main-nav > a:not(.nav-cta):hover::after,
   .main-nav > a[aria-current="page"]::after {
     transform: scaleX(1);
   }
