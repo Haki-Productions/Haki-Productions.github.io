@@ -660,6 +660,7 @@ hr {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
+  transition: transform 0.35s var(--ease-out);
 }
 .register span { display: inline-flex; align-items: center; gap: 8px; }
 .register > span { white-space: nowrap; }
@@ -1262,13 +1263,34 @@ html.theme-swapping *::after {
   transition:
     background-color 0.35s var(--ease-out),
     border-color 0.35s var(--ease-out),
-    backdrop-filter 0.35s var(--ease-out);
+    backdrop-filter 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out);
 }
 
 .site-header.scrolled {
   background: color-mix(in oklab, var(--paper) 90%, transparent);
   border-bottom-color: var(--line);
   backdrop-filter: blur(14px) saturate(1.1);
+}
+
+/* Top chrome hides while reading down, returns on scroll up (JS toggles
+   body.chrome-hidden). Both bars are fixed, so without this they cover the
+   top of every page forever. Nav-open always shows them again. */
+body.chrome-hidden .register {
+  transform: translateY(calc(-1 * (var(--register-h) + var(--safe-top))));
+}
+body.chrome-hidden .site-header {
+  transform: translateY(calc(-1 * (var(--register-h) + var(--safe-top) + var(--header-h))));
+}
+body.nav-open .register,
+body.nav-open .site-header {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .register,
+  .site-header {
+    transition: none;
+  }
 }
 
 @supports not (background: color-mix(in oklab, red 50%, blue)) {
@@ -1490,6 +1512,13 @@ body.nav-open .site-header {
   display: inline-block;
   transform: scaleY(1.18);
   transform-origin: center bottom;
+}
+
+/* The italic line collides with the caps below it: the serif descender is
+   painted below the 0.92 line box and scaleY(1.18) stretches it further down.
+   Extra bottom room keeps "impossible" clear of "TO IGNORE." */
+.hero-title .line:has(em) {
+  padding-bottom: 0.14em;
 }
 
 .hero-lede {

@@ -30,9 +30,23 @@
   const progressBar = document.getElementById("progressBar");
 
   const updateScrollState = () => {
+    const y = window.scrollY;
     if (header) {
-      header.classList.toggle("scrolled", window.scrollY > 10);
+      header.classList.toggle("scrolled", y > 10);
     }
+
+    /* Top chrome (register strip + header) slides away while reading down the
+       page and returns the moment you scroll up. Both bars are fixed, so
+       without this they permanently cover the top of the content. */
+    const chrome = document.querySelector(".register");
+    if (chrome && !document.body.classList.contains("nav-open")) {
+      if (y > 180 && y > lastY + 4) {
+        document.body.classList.add("chrome-hidden");
+      } else if (y < lastY - 4 || y <= 180) {
+        document.body.classList.remove("chrome-hidden");
+      }
+    }
+    lastY = y;
 
     if (progressBar) {
       const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -40,6 +54,8 @@
       progressBar.style.transform = `scaleX(${progress})`;
     }
   };
+
+  let lastY = window.scrollY;
 
   updateScrollState();
   window.addEventListener("scroll", updateScrollState, { passive: true });
