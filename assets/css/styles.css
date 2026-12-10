@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    HAKI PRODUCTIONS: design system v3 (theme-aware action)
    Black ground. Green #50E411 light / pure red #FF0000 dark action,
    both with black text. Deep green #1B5E20 for text on paper.
@@ -1491,11 +1491,27 @@ body.nav-open .site-header {
   display: inline-block;
   transform: scaleY(1.18);
   transform-origin: center bottom;
+  /* The word is visible throughout - no opacity fade. The transform
+     transitions from scaleY(1) to scaleY(1.18) after the entrance,
+     giving the word a "switching" animation that avoids the descender
+     collision with the line below. */
+  }
 }
 
-/* The italic line collides with the caps below it: the serif descender is
-   painted below the 0.92 line box and scaleY(1.18) stretches it further down.
-   Extra bottom room keeps "impossible" clear of "TO IGNORE." */
+/* The em word "switches" visual state after entrance-rise completes:
+     from scaleY(1) (normal italic) to scaleY(1.18) (stretched italic).
+     It is visible the whole time - no opacity fade - and the padding-
+     below gives the descender room in whichever state it's in. */
+@keyframes hero-em-switch {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(1.18); }
+}
+.hero-title em {
+  animation: hero-em-switch 0.6s var(--ease-out) 0.3s both;
+}
+/* Gives the italic line extra bottom room so the descender clears the line
+   below once the entrance animation has moved the line into position
+   and the transform has switched to its final value. */
 .hero-title .line:has(em) {
   padding-bottom: 0.14em;
 }
@@ -2422,10 +2438,14 @@ body.nav-open .site-header {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
+  align-content: flex-start;
 }
 
+/* Consistent vertical rhythm: the h3 below friend-top starts at the same
+   visual position across all breakpoints. The 10px margin below the tag line
+   plus the h3's cap-height aligns with the mono's x-height. */
 .friend h3 {
-  margin: 0 0 9px;
+  margin: 8px 0 6px;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: clamp(30px, 3.4vw, 52px);
@@ -2433,6 +2453,7 @@ body.nav-open .site-header {
   text-transform: uppercase;
 }
 
+/* Keep the friend paragraph rhythm consistent with the h3. */
 .friend p {
   max-width: 34ch;
   margin: 0;
