@@ -1491,24 +1491,14 @@ body.nav-open .site-header {
   display: inline-block;
   transform: scaleY(1.18);
   transform-origin: center bottom;
-  /* The word is visible throughout - no opacity fade. The transform
-     transitions from scaleY(1) to scaleY(1.18) after the entrance,
-     giving the word a "switching" animation that avoids the descender
-     collision with the line below. */
+  /* The word is visible throughout - no opacity fade. GSAP handles the
+     animation from scaleY(1) to scaleY(1.18) on page load (delay 0.3s,
+     duration 0.6s). The padding below gives the descender room in
+     either state. */
   }
 }
 
-/* The em word "switches" visual state after entrance-rise completes:
-     from scaleY(1) (normal italic) to scaleY(1.18) (stretched italic).
-     It is visible the whole time - no opacity fade - and the padding-
-     below gives the descender room in whichever state it's in. */
-@keyframes hero-em-switch {
-  from { transform: scaleY(1); }
-  to { transform: scaleY(1.18); }
-}
-.hero-title em {
-  animation: hero-em-switch 0.6s var(--ease-out) 0.3s both;
-}
+
 /* Gives the italic line extra bottom room so the descender clears the line
    below once the entrance animation has moved the line into position
    and the transform has switched to its final value. */

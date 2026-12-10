@@ -527,6 +527,22 @@
     });
   }
 
+  /* ---------- hero "impossible" word animation using GSAP ---------- */
+  const heroEm = document.querySelector('.hero-title em');
+  if (heroEm && window.gsap) {
+    gsap.fromTo(
+      heroEm,
+      { scaleY: 1, transformOrigin: "center bottom", visibility: "visible" },
+      { 
+        scaleY: 1.18,
+        ease: "power2.out",
+        duration: 0.6,
+        delay: 0.3,
+        visibility: "visible",
+      }
+    );
+  }
+
   /* ---------- hero title data-text for glitch effect ---------- */
   document.querySelectorAll(".hero-title .line").forEach((line) => {
     const text = line.textContent.trim();
